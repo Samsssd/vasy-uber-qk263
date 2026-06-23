@@ -29,6 +29,23 @@ module.exports = {
         'sans-extrabold': ['Outfit_800ExtraBold'],
         'sans-black': ['Outfit_900Black'],
       },
+      colors: {
+        // VASY UBER — warm Maghrebi kitchen palette.
+        brand: {
+          tomato: '#BC3B2C', // primary action / tomato sauce red
+          ember: '#6B2417', // deep, almost burnt accent
+          saffron: '#D9952B', // gold / premium highlight
+          cream: '#FBF7F1', // app background
+          paper: '#FFFFFF',
+          cocoa: '#271A12', // primary text
+          sand: '#F1E7D9', // subtle surface
+          olive: '#5A6A33', // secondary accent
+        },
+      },
+      boxShadow: {
+        card: '0 10px 30px -12px rgba(103, 36, 23, 0.28)',
+        soft: '0 6px 18px -8px rgba(39, 26, 18, 0.18)',
+      },
     },
   },
   plugins: [],

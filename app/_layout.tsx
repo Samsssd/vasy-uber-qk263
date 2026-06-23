@@ -19,8 +19,11 @@ import 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import '../global.css';
 
+import { ClerkProvider } from '@clerk/expo';
+import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from '@/components/useColorScheme';
 import { FONT_SEMIBOLD } from '@/constants/fonts';
+import { tokenCache } from '@/lib/clerk/tokenCache';
 
 // The app ships LIGHT-only. The dark-mode code is kept intact (the DarkTheme
 // branch below and the `dark:` utility classes in screens) but stays inert:
@@ -72,19 +75,30 @@ export default function RootLayout() {
 
 const queryClient = new QueryClient();
 
+// Clerk publishable key (read directly — not part of config/env.ts). Always
+// present when the auth capability is on; falls back to '' for the web-export
+// prerender so the bundle never crashes in Node.
+const clerkPublishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY ?? '';
+
 function RootLayoutNav() {
   // Always 'light' (pinned above); kept so the dark branch stays in the code.
   const scheme = useColorScheme();
 
   return (
-    <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-          <Stack screenOptions={{ headerTitleStyle: { fontFamily: FONT_SEMIBOLD } }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          </Stack>
-        </ThemeProvider>
-      </QueryClientProvider>
-    </SafeAreaProvider>
+    <ClerkProvider publishableKey={clerkPublishableKey} tokenCache={tokenCache}>
+      <SafeAreaProvider>
+        <QueryClientProvider client={queryClient}>
+          <StatusBar style="dark" />
+          <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
+            <Stack screenOptions={{ headerTitleStyle: { fontFamily: FONT_SEMIBOLD } }}>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+              <Stack.Screen name="merci" options={{ headerShown: false }} />
+              <Stack.Screen name="annule" options={{ headerShown: false }} />
+            </Stack>
+          </ThemeProvider>
+        </QueryClientProvider>
+      </SafeAreaProvider>
+    </ClerkProvider>
   );
 }
